@@ -1,0 +1,77 @@
+# ================================
+# .NET / ASP.NET Core
+# ================================
+
+## Build results
+*/bin/
+*/obj/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio
+.vs/
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+
+## Test results
+TestResults/
+
+## NuGet
+*.nupkg
+.nuget/
+packages/
+
+## Dotnet tools
+.dotnet/
+
+## Publish output
+publish/
+wwwroot/lib/
+
+## Environment / secrets
+# appsettings.*.json
+# !appsettings.json
+
+## Certificates
+*.pfx
+*.snk
+
+## Node (if frontend exists)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+## Database
+*.db
+*.sqlite
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Temporary files
+*.tmp
+*.temp
+
+*/.qodo

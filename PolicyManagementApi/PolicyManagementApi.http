@@ -1,0 +1,6 @@
+@PolicyManagementApi_HostAddress = http://localhost:5080
+
+GET {{PolicyManagementApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
