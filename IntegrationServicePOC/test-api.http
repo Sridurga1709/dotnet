@@ -1,0 +1,47 @@
+### Integration Service POC - API Test Examples
+
+### Health Check
+GET https://localhost:7100/api/health
+Accept: application/json
+
+### Trigger Member Integration - Success Case
+POST https://localhost:7100/api/integration/member
+Content-Type: application/json
+
+{
+    "memberId": "M123",
+    "firstName": "John",
+    "lastName": "Doe"
+}
+
+### Trigger Member Integration - Failure Case (for testing retry logic)
+POST https://localhost:7100/api/integration/member
+Content-Type: application/json
+
+{
+    "memberId": "FAIL",
+    "firstName": "Jane",
+    "lastName": "Smith"
+}
+
+### Get Integration Status (Replace {correlationId} with actual value from previous response)
+GET https://localhost:7100/api/integration/status/{correlationId}
+Accept: application/json
+
+### Example with a sample correlation ID
+GET https://localhost:7100/api/integration/status/12345678-1234-1234-1234-123456789abc
+Accept: application/json
+
+###
+# Test Flow Instructions:
+# 1. First, call the health endpoint to verify the service is running
+# 2. Call the member integration endpoint with a valid member request
+# 3. Copy the correlationId from the response
+# 4. Use the correlationId to check the status multiple times to see it progress:
+#    - Initially: "Pending"
+#    - During processing: "Processing"  
+#    - Finally: "Completed" or "Failed"
+# 5. Test the failure scenario using memberId "FAIL" to see retry logic
+#
+# The background service will automatically process the events and update statuses.
+###
